@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KMS Pro - Assign KPI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="flex h-screen">
+<aside class="sidebar absolute lg:relative z-20 w-64 bg-white flex flex-col justify-between border-r" id="sidebar">
+<div>
+<div class="p-6 flex items-center space-x-2">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+<span class="text-white text-xl font-bold">K</span>
+</div>
+<span class="text-xl font-bold text-gray-800">KMS Pro</span>
+</div>
+<nav class="mt-8 px-4">
+<a class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">dashboard</i>
+<span class="ml-4">Dashboard</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">folder_open</i>
+<span class="ml-4">Kho Kiến Thức</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-blue-500 bg-blue-100 rounded-lg" href="#">
+<i class="material-icons text-blue-500">flag</i>
+<span class="ml-4 font-semibold">KPI</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">analytics</i>
+<span class="ml-4">Phân Tích</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">people</i>
+<span class="ml-4">Người Dùng</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">corporate_fare</i>
+<span class="ml-4">Phòng Ban</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">settings</i>
+<span class="ml-4">Cài Đặt</span>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t">
+<div class="flex items-center">
+<img alt="User avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByAwR_J7DjNGSH0XpI-pLbebyH4wCCqhPlEm-XqYhCv-MEQ5grQFcMuJOP-OZ5O-C1JQemUFrJtKy-eC7aSMRcvDSRPniCC_BSybwarqPI04afBj8npu1hJH45-7SFOi__qiILo15_LGyO5fGlWYvc-8JSKthYv91NRcdA1HQVdi--2M7NWhvTd_SjbEgFQx8pfZkIa9-XdT3RN44Mdscei1W2gKkWAGipn863RMM7FpWApR51od4iSk0bcGHhnsSYx8NYJjgnPnH0"/>
+<div class="ml-3">
+<p class="text-sm font-semibold text-gray-800">Nguyễn Thị Mai</p>
+<p class="text-xs text-gray-500">Quản trị viên</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col">
+<header class="bg-white border-b flex items-center justify-between px-4 sm:px-6 py-4">
+<div class="flex items-center">
+<button class="lg:hidden mr-4 text-gray-500 focus:outline-none" id="menu-button">
+<i class="material-icons">menu</i>
+</button>
+<nav class="hidden md:flex items-center text-sm text-gray-500">
+<a class="hover:text-gray-700" href="#">Dashboard</a>
+<i class="material-icons text-xs mx-2">chevron_right</i>
+<a class="hover:text-gray-700" href="#">KPI</a>
+<i class="material-icons text-xs mx-2">chevron_right</i>
+<a class="hover:text-gray-700" href="#">Hoàn thành báo cáo tháng 6</a>
+<i class="material-icons text-xs mx-2">chevron_right</i>
+<span class="font-medium text-gray-800">Assign</span>
+</nav>
+</div>
+<div class="flex items-center space-x-4 md:space-x-6">
+<div class="relative">
+<i class="material-icons text-gray-500 cursor-pointer">notifications</i>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">2</span>
+</div>
+<div class="relative group">
+<div class="flex items-center cursor-pointer">
+<img alt="User avatar" class="h-9 w-9 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPwE_PvGdyOqdqKUnxx4dp3Xt-Ftm4r43esDtE46kQSvfl73ZkJTZAhyohttWwVuwP3bhQN-y0IZD38xQD4-MtrSQcjc3y7TUM6BAaSaXm47F0pMYzFzMhXAlJ-Su2bENIYR6tJSr7iL7ZKvSv39hg0n__bPGYTieBLK9yhBY2W8Sh0UaCeF_YH_9dt9hdze9eqE5DdNk4j2kMbEnddwwevfkw6lXR6jhiWmYiLefKjIcdFTlvcL1lSTVWCnTB35CPuK4TZJmTN1k"/>
+</div>
+<div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20 hidden group-hover:block">
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">person</i> Thông tin cá nhân
+                            </a>
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">settings</i> Cài đặt
+                            </a>
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">logout</i> Đăng xuất
+                            </a>
+</div>
+</div>
+</div>
+</header>
+<div class="p-4 md:p-8 flex-1 overflow-y-auto">
+<h1 class="text-2xl md:text-3xl font-bold text-gray-800">Assign KPI: Hoàn thành báo cáo tháng 6</h1>
+<p class="mt-1 text-sm md:text-base text-gray-500">Phân công KPI cho người dùng hoặc nhóm để theo dõi tiến độ.</p>
+<div class="mt-8 bg-white p-6 rounded-lg shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-sm font-medium text-gray-700" for="search-users">Chọn User(s) hoặc Team</label>
+<div class="relative mt-2">
+<i class="material-icons absolute text-gray-400 top-1/2 left-3 transform -translate-y-1/2">search</i>
+<input class="w-full border-gray-300 rounded-lg shadow-sm pl-10 focus:ring-blue-500 focus:border-blue-500 sm:text-sm" id="search-users" placeholder="Tìm kiếm user hoặc team..." type="text"/>
+</div>
+<div class="mt-4 border border-gray-200 rounded-lg h-80 overflow-y-auto p-2 space-y-2 bg-gray-50">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 cursor-grab">
+<div class="flex items-center">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvkTxjXAc9NcXLe_gX98rA-UDr3fjx6L6uSMsvq3PoYb2GnSfUfVparIWqNVFXhUF-mn_E0evtJpILWMjhchEeXxz1dQPndXV7rNSP5RELZ_IWbv-zH8tRCVUEsV95OAwMTPEsuDdmiMiZfD1SfPyM3gArua9WaI5_a3q86rpLN75UmnNKr29utGsNDsIvFzBCMe9ctYEJZRwISDTI6sbIHtAkMDDexyOk5MDca6jpPnveDqg4SsbEWu8rqj7lr44zjseok4KF2dhE"/>
+<span class="ml-3 text-sm font-medium text-gray-800">Trần Văn An</span>
+</div>
+<i class="material-icons text-gray-400">drag_indicator</i>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 cursor-grab">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-blue-200 flex items-center justify-center">
+<i class="material-icons text-blue-600">people</i>
+</div>
+<span class="ml-3 text-sm font-medium text-gray-800">Team Marketing</span>
+</div>
+<i class="material-icons text-gray-400">drag_indicator</i>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 cursor-grab">
+<div class="flex items-center">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9TrGRmRyaoQJ2LkQwo0NtnBjxM-J2yYMfUGu2fDllNthszU3JLulXi1QPipz0k8hU_QZuSImTd_rljTAsl8L44YFPVHAeJoMqDIv7P7IBokpnzrB1gW-iLY_PzjvEKiHnBhzlezPYtn1a-B2VrwIwxjiQ6Je9qyStgimf0SxPGCEInupwUoqbCxIybeo6oPwDXOK_CqytzrHtT10oxGba_3RSUj8s8e79sYpKUFKv_H_pPhKPLgA0d-2bies_6V0t_Xxau75lp3JJ"/>
+<span class="ml-3 text-sm font-medium text-gray-800">Lê Thị Bình</span>
+</div>
+<i class="material-icons text-gray-400">drag_indicator</i>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 cursor-grab">
+<div class="flex items-center">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjsgouzO9fsMqBuuotFKWJcjfjHlurVvfKAL0fMFPNq9Iw6YCJ5QZEmGwQ0Zebyqe_4Dm-jWVMrU13xCUpQelFFEn9gtV9EjKAfsI0H2IcRPS4wVvQGJXwA7o_A8p35b4szZ_vHfYuMEDZ3QrfjrB5Vcu3BvZeAOdYZ4s512GpMu1XMERkh742rXAPKsfi_i3UaRGjT95p9ljPX4eMsFefeP99yoUAC31HquHg_6PxonJrPyOIqP0bHV6LDQ-IRoakfMS3qrvESzhm"/>
+<span class="ml-3 text-sm font-medium text-gray-800">Phạm Văn Cường</span>
+</div>
+<i class="material-icons text-gray-400">drag_indicator</i>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 cursor-grab">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-green-200 flex items-center justify-center">
+<i class="material-icons text-green-600">people</i>
+</div>
+<span class="ml-3 text-sm font-medium text-gray-800">Team Sales</span>
+</div>
+<i class="material-icons text-gray-400">drag_indicator</i>
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="block text-sm font-medium text-gray-700">Người được phân công</label>
+<div class="mt-2 flex-1 border-2 border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center text-center bg-white">
+<i class="material-icons text-gray-400 text-4xl">add_box</i>
+<p class="mt-2 text-sm text-gray-500">Kéo và thả user hoặc team vào đây</p>
+<div class="w-full mt-4 space-y-2">
+<div class="flex items-center justify-between p-2 rounded-lg bg-blue-100 border border-blue-200">
+<div class="flex items-center">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWf_yDKzLmmdJniDBtIRkA6yQ4ggLAXLdmuQcNhLPv8qNic5e8Zq479XzP1dBGUjeo8JSVIMBuUkhe6DY5qj-CzkEBDidJNEfhU1NFg2y5gdO8WH99YsRvvGo7yeIROyIu8GrdPFtdze1nAZ0TwOwWiGndHeh-diGSqMVJX3JCqjpBt2CPJyf5oRJdMdWPqlXJCjZx007ClsXk-sVLbYejDaTr796WklE5hRCVddd-oe0Mx2Tpi6_bo5d8_IhOrWt8uPz4b4iv4dKB"/>
+<span class="ml-3 text-sm font-medium text-gray-800">Trần Văn An</span>
+</div>
+<button class="text-gray-500 hover:text-red-500">
+<i class="material-icons text-sm">close</i>
+</button>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-blue-100 border border-blue-200">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-blue-200 flex items-center justify-center">
+<i class="material-icons text-blue-600">people</i>
+</div>
+<span class="ml-3 text-sm font-medium text-gray-800">Team Marketing</span>
+</div>
+<button class="text-gray-500 hover:text-red-500">
+<i class="material-icons text-sm">close</i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-sm font-medium text-gray-700" for="role">Role</label>
+<select class="mt-2 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md" id="role" name="role">
+<option>Owner</option>
+<option selected="">Contributor</option>
+<option>Viewer</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700" for="due-date">Due Date</label>
+<div class="relative mt-2">
+<input class="w-full border-gray-300 rounded-lg shadow-sm pr-10 focus:ring-blue-500 focus:border-blue-500 sm:text-sm" id="due-date" name="due-date" type="date" value="2024-06-30"/>
+<i class="material-icons absolute text-gray-400 top-1/2 right-3 transform -translate-y-1/2 pointer-events-none">calendar_today</i>
+</div>
+</div>
+</div>
+<div class="mt-10 flex justify-end space-x-4">
+<button class="px-6 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500" type="button">
+                            Cancel
+                        </button>
+<button class="px-6 py-2.5 bg-blue-600 border border-transparent rounded-lg text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" type="submit">
+                            Assign
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        const menuButton = document.getElementById('menu-button');
+        const sidebar = document.getElementById('sidebar');
+        menuButton.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+    </script>
+
+</body></html>

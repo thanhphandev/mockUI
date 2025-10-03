@@ -35,6 +35,12 @@ export default function KPIDetail() {
           <p className="text-muted-foreground mt-1">{kpi.description}</p>
         </div>
         <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setLocation(`/kpis/progress/${kpi.id}`)} data-testid="button-update-progress">
+            Cập nhật tiến độ
+          </Button>
+          <Button variant="outline" onClick={() => setLocation(`/kpis/assign/${kpi.id}`)} data-testid="button-assign">
+            Phân công
+          </Button>
           <Button variant="outline" onClick={() => setLocation(`/kpis/edit/${kpi.id}`)} data-testid="button-edit">
             <Edit className="w-4 h-4 mr-2" />
             Chỉnh sửa

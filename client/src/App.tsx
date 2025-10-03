@@ -11,6 +11,8 @@ import Dashboard from "@/pages/Dashboard";
 import KPIList from "@/pages/KPIList";
 import KPIDetail from "@/pages/KPIDetail";
 import KPIForm from "@/pages/KPIForm";
+import KPIAssignment from "@/pages/KPIAssignment";
+import KPIProgress from "@/pages/KPIProgress";
 import UserList from "@/pages/UserList";
 import UserDetail from "@/pages/UserDetail";
 import DepartmentList from "@/pages/DepartmentList";
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/auth/login" component={Login} />
       <Route path="/" component={Dashboard} />
       <Route path="/kpis" component={KPIList} />
+      <Route path="/kpis/assign/:id" component={KPIAssignment} />
+      <Route path="/kpis/progress/:id" component={KPIProgress} />
       <Route path="/kpis/:id" component={KPIDetail} />
       <Route path="/kpis/:action/:id?" component={KPIForm} />
       <Route path="/users" component={UserList} />
