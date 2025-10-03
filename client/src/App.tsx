@@ -15,9 +15,14 @@ import KPIAssignment from "@/pages/KPIAssignment";
 import KPIProgress from "@/pages/KPIProgress";
 import UserList from "@/pages/UserList";
 import UserDetail from "@/pages/UserDetail";
+import UserInvite from "@/pages/UserInvite";
 import DepartmentList from "@/pages/DepartmentList";
+import DepartmentDetail from "@/pages/DepartmentDetail";
+import DepartmentForm from "@/pages/DepartmentForm";
 import Reports from "@/pages/Reports";
 import Settings from "@/pages/Settings";
+import Notifications from "@/pages/Notifications";
+import Profile from "@/pages/Profile";
 import Login from "@/pages/Login";
 
 function Router() {
@@ -31,10 +36,15 @@ function Router() {
       <Route path="/kpis/:id" component={KPIDetail} />
       <Route path="/kpis/:action/:id?" component={KPIForm} />
       <Route path="/users" component={UserList} />
+      <Route path="/users/invite" component={UserInvite} />
       <Route path="/users/:id" component={UserDetail} />
       <Route path="/departments" component={DepartmentList} />
+      <Route path="/departments/:id" component={DepartmentDetail} />
+      <Route path="/departments/:action/:id?" component={DepartmentForm} />
       <Route path="/reports" component={Reports} />
       <Route path="/settings" component={Settings} />
+      <Route path="/notifications" component={Notifications} />
+      <Route path="/profile" component={Profile} />
       <Route component={NotFound} />
     </Switch>
   );
