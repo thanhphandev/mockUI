@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KMS Pro Dashboard - Update KPI Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+        }
+        .toast {
+            animation: slide-in 0.5s forwards, slide-out 0.5s 4.5s forwards;
+        }
+        @keyframes slide-in {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slide-out {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="flex h-screen">
+<aside class="sidebar absolute lg:relative z-20 w-64 bg-white flex flex-col justify-between border-r" id="sidebar">
+<div>
+<div class="p-6 flex items-center space-x-2">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+<span class="text-white text-xl font-bold">K</span>
+</div>
+<span class="text-xl font-bold text-gray-800">KMS Pro</span>
+</div>
+<nav class="mt-8 px-4">
+<a class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">dashboard</i>
+<span class="ml-4">Dashboard</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-blue-500 bg-blue-100 rounded-lg" href="#">
+<i class="material-icons text-blue-500">flag</i>
+<span class="ml-4 font-semibold">KPI</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">folder_open</i>
+<span class="ml-4">Kho Kiến Thức</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">analytics</i>
+<span class="ml-4">Phân Tích</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">people</i>
+<span class="ml-4">Người Dùng</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">corporate_fare</i>
+<span class="ml-4">Phòng Ban</span>
+</a>
+<a class="flex items-center mt-2 px-4 py-3 text-gray-700 hover:bg-blue-50 rounded-lg" href="#">
+<i class="material-icons text-gray-500">settings</i>
+<span class="ml-4">Cài Đặt</span>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t">
+<div class="flex items-center">
+<img alt="User avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByAwR_J7DjNGSH0XpI-pLbebyH4wCCqhPlEm-XqYhCv-MEQ5grQFcMuJOP-OZ5O-C1JQemUFrJtKy-eC7aSMRcvDSRPniCC_BSybwarqPI04afBj8npu1hJH45-7SFOi__qiILo15_LGyO5fGlWYvc-8JSKthYv91NRcdA1HQVdi--2M7NWhvTd_SjbEgFQx8pfZkIa9-XdT3RN44Mdscei1W2gKkWAGipn863RMM7FpWApR51od4iSk0bcGHhnsSYx8NYJjgnPnH0"/>
+<div class="ml-3">
+<p class="text-sm font-semibold text-gray-800">Nguyễn Thị Mai</p>
+<p class="text-xs text-gray-500">Quản trị viên</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col">
+<header class="bg-white border-b flex items-center justify-between px-4 sm:px-6 py-4">
+<div class="flex items-center">
+<button class="lg:hidden mr-4 text-gray-500 focus:outline-none" id="menu-button">
+<i class="material-icons">menu</i>
+</button>
+<div class="relative w-full md:w-80">
+<i class="material-icons absolute text-gray-400 top-1/2 left-3 transform -translate-y-1/2">search</i>
+<input class="w-full bg-gray-100 rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Tìm kiếm..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4 md:space-x-6">
+<div class="relative">
+<i class="material-icons text-gray-500 cursor-pointer">notifications</i>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">2</span>
+</div>
+<div class="relative group">
+<div class="flex items-center cursor-pointer">
+<img alt="User avatar" class="h-9 w-9 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPwE_PvGdyOqdqKUnxx4dp3Xt-Ftm4r43esDtE46kQSvfl73ZkJTZAhyohttWwVuwP3bhQN-y0IZD38xQD4-MtrSQcjc3y7TUM6BAaSaXm47F0pMYzFzMhXAlJ-Su2bENIYR6tJSr7iL7ZKvSv39hg0n__bPGYTieBLK9yhBY2W8Sh0UaCeF_YH_9dt9hdze9eqE5DdNk4j2kMbEnddwwevfkw6lXR6jhiWmYiLefKjIcdFTlvcL1lSTVWCnTB35CPuK4TZJmTN1k"/>
+<span class="ml-2 text-sm font-medium text-gray-700 hidden md:block">Nguyễn Thị Mai</span>
+<i class="material-icons text-gray-500 hidden md:block">expand_more</i>
+</div>
+<div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20 hidden group-hover:block">
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">person</i> Thông tin cá nhân
+                            </a>
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">settings</i> Cài đặt
+                            </a>
+<a class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">
+<i class="material-icons text-gray-500 mr-3">logout</i> Đăng xuất
+                            </a>
+</div>
+</div>
+</div>
+</header>
+<div class="p-4 md:p-8 flex-1 overflow-y-auto" x-data="{ progress: 75, showToast: false }">
+<nav aria-label="Breadcrumb" class="text-sm mb-4">
+<ol class="list-none p-0 inline-flex space-x-2">
+<li class="flex items-center">
+<a class="text-gray-500 hover:text-blue-600" href="#">Dashboard</a>
+</li>
+<li>
+<i class="material-icons text-gray-400 text-sm">chevron_right</i>
+</li>
+<li class="flex items-center">
+<a class="text-gray-500 hover:text-blue-600" href="#">KPI</a>
+</li>
+<li>
+<i class="material-icons text-gray-400 text-sm">chevron_right</i>
+</li>
+<li class="flex items-center">
+<a class="text-gray-500 hover:text-blue-600" href="#">Tăng trưởng người dùng</a>
+</li>
+<li>
+<i class="material-icons text-gray-400 text-sm">chevron_right</i>
+</li>
+<li class="flex items-center">
+<span class="text-gray-700">Update Progress</span>
+</li>
+</ol>
+</nav>
+<h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6">Update KPI Progress</h1>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h2 class="text-lg font-semibold text-gray-800 mb-4">Assignment Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div>
+<p class="text-sm text-gray-500">KPI Name</p>
+<a class="text-blue-600 font-medium hover:underline" href="#">Tăng trưởng người dùng hàng tháng</a>
+</div>
+<div>
+<p class="text-sm text-gray-500">Target Value</p>
+<p class="font-medium text-gray-800">15%</p>
+</div>
+<div>
+<p class="text-sm text-gray-500">Current Progress</p>
+<div class="flex items-center space-x-2">
+<div class="w-full bg-gray-200 rounded-full h-2.5">
+<div :style="`width: ${progress}%`" class="bg-blue-500 h-2.5 rounded-full"></div>
+</div>
+<span class="font-medium text-gray-800 text-sm" x-text="`${progress}%`"></span>
+</div>
+</div>
+<div>
+<p class="text-sm text-gray-500">Deadline</p>
+<p class="font-medium text-gray-800">31/12/2023</p>
+</div>
+<div class="md:col-span-2">
+<p class="text-sm text-gray-500">Owner/Assignee</p>
+<div class="flex items-center space-x-2 mt-1">
+<img alt="Assignee avatar" class="h-8 w-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPwE_PvGdyOqdqKUnxx4dp3Xt-Ftm4r43esDtE46kQSvfl73ZkJTZAhyohttWwVuwP3bhQN-y0IZD38xQD4-MtrSQcjc3y7TUM6BAaSaXm47F0pMYzFzMhXAlJ-Su2bENIYR6tJSr7iL7ZKvSv39hg0n__bPGYTieBLK9yhBY2W8Sh0UaCeF_YH_9dt9hdze9eqE5DdNk4j2kMbEnddwwevfkw6lXR6jhiWmYiLefKjIcdFTlvcL1lSTVWCnTB35CPuK4TZJmTN1k"/>
+<span class="font-medium text-gray-800">Nguyễn Thị Mai</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h2 class="text-lg font-semibold text-gray-800 mb-4">Update Form</h2>
+<form @submit.prevent="showToast = true">
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-gray-700" for="progress-value">Current Progress</label>
+<div class="flex items-center space-x-4 mt-2">
+<input class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" max="100" min="0" type="range" x-model.number="progress"/>
+<div class="relative w-24">
+<input @input="progress = Math.min(100, Math.max(0, $event.target.value))" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 pr-8 text-sm" id="progress-value" type="number" x-model.number="progress"/>
+<span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 text-sm">%</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700" for="comment">Comment / Notes</label>
+<textarea class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" id="comment" name="comment" placeholder="Add any relevant comments or notes..." rows="4"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700">Upload supporting file</label>
+<div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+<div class="space-y-1 text-center">
+<i class="material-icons mx-auto h-12 w-12 text-gray-400">cloud_upload</i>
+<div class="flex text-sm text-gray-600">
+<label class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500" for="file-upload">
+<span>Upload a file</span>
+<input class="sr-only" id="file-upload" name="file-upload" type="file"/>
+</label>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="text-xs text-gray-500">PNG, JPG, PDF up to 10MB</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end space-x-3 mt-8">
+<button class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" type="button">Cancel</button>
+<button class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" type="submit">Save Update</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div @click.away="showToast = false" class="fixed bottom-5 right-5 w-full max-w-sm bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden" x-show="showToast" x-transition:enter="transition ease-out duration-300" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:enter-start="opacity-0 transform translate-y-2" x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 transform translate-y-2" x-transition:leave-start="opacity-100 transform translate-y-0">
+<div class="p-4">
+<div class="flex items-start">
+<div class="flex-shrink-0">
+<i class="material-icons text-green-400">check_circle</i>
+</div>
+<div class="ml-3 w-0 flex-1 pt-0.5">
+<p class="text-sm font-medium text-gray-900">
+                                    Progress updated successfully
+                                </p>
+<div class="mt-2">
+<a class="text-sm font-medium text-blue-600 hover:text-blue-500" href="#">
+                                        View History
+                                    </a>
+</div>
+</div>
+<div class="ml-4 flex-shrink-0 flex">
+<button @click="showToast = false" class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+<span class="sr-only">Close</span>
+<i class="material-icons text-sm">close</i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script defer="" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script>
+<script>
+        const menuButton = document.getElementById('menu-button');
+        const sidebar = document.getElementById('sidebar');
+        menuButton.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+    </script>
+
+</body></html>

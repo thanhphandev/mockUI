@@ -1,0 +1,125 @@
+Bạn hãy tạo một dự án **KPI Management System** sử dụng **Next.js, Shadcn UI, TailwindCSS và Framer Motion**. > Mục tiêu là **xây dựng giao diện UI hiện đại, đẹp mắt, chuẩn UI/UX**, chưa cần xử lý logic, chỉ render dữ liệu bằng **mockData**. > Hãy tổ chức project và tạo các **trang UI** chính như sau:---## 1. **Cấu trúc dự án**
+
+Sử dụng Next.js App Router.
+
+Thư mục gợi ý:
+
+/app → chứa các page
+
+/components → các component tái sử dụng
+
+/lib/mockData.ts → dữ liệu giả để render giao diện
+
+/styles → global styles
+
+Import sẵn: lucide-react (icon), @/components/ui/* từ Shadcn, framer-motion cho animation.
+
+---## 2. **Các trang chính**### 🔑 Authentication
+
+Login Page (form đăng nhập đơn giản, background gradient, animation fade-in).
+
+Register / Forgot Password (mock form, modern UI).
+
+### 📊 Dashboard
+
+Hiển thị các card thống kê KPI (sử dụng mockData).
+
+Có chart (line, bar, pie) hiển thị tiến độ.
+
+Animation khi hover card (scale nhẹ).
+
+Sidebar + Header giống style của ảnh mẫu bạn gửi.
+
+### 📂 KPI Management
+
+KPI List Page: bảng liệt kê KPI (tên, mô tả, trạng thái, % hoàn thành).
+
+KPI Detail Page: hiển thị thông tin KPI + biểu đồ tiến độ.
+
+KPI Create/Edit Page: form thêm KPI (mock).
+
+### 👥 User Management
+
+User List Page: bảng danh sách người dùng (tên, email, vai trò).
+
+User Detail Page: profile card + KPI cá nhân.
+
+Invite User Page (form mock).
+
+### 🏢 Department Management
+
+Department List Page: bảng liệt kê các phòng ban (tên, trưởng phòng, số thành viên).
+
+Department Detail Page: thông tin + KPI của phòng ban + danh sách nhân sự.
+
+Department Create/Edit Page (form mock).
+
+### 📑 Reports & Analytics
+
+Trang báo cáo KPI với biểu đồ (mockData).
+
+Tabs: Cá nhân / Phòng ban / Toàn công ty.
+
+### ⚙️ Settings
+
+Form chỉnh sửa thông tin công ty, cấu hình KPI mặc định.
+
+Giao diện toggle/switch hiện đại.
+
+---## 3. **UI/UX yêu cầu**
+
+Sử dụng Shadcn UI (Card, Table, Dialog, Tabs, Dropdown, Button, Avatar...).
+
+TailwindCSS cho layout, responsive.
+
+Framer Motion cho animation mượt (fade-in, slide-up, hover effect).
+
+Modern UI pattern: sidebar navigation + topbar, theme sáng/tối.
+
+Áp dụng mockData trong mọi page (fake KPI, fake users, fake departments).
+
+---## 4. **MockData gợi ý (lib/mockData.ts)**
+
+export const kpis = [
+  { id: 1, name: "Doanh thu Q4", progress: 75, owner: "Phòng Kinh Doanh", status: "Đang tiến hành" },
+  { id: 2, name: "Tuyển dụng nhân sự", progress: 40, owner: "Phòng Nhân sự", status: "Chậm tiến độ" },
+];
+
+export const departments = [
+  { id: 1, name: "Phòng Kinh Doanh", manager: "Nguyễn Văn A", members: 15 },
+  { id: 2, name: "Phòng Nhân sự", manager: "Trần Thị B", members: 8 },
+];
+
+export const users = [
+  { id: 1, name: "Nguyễn Văn A", email: "a@company.com", role: "Manager" },
+  { id: 2, name: "Trần Thị B", email: "b@company.com", role: "Staff" },
+];
+
+
+---## 5. **Deliverables**
+
+Một dự án Next.js chạy được (npx create-next-app).
+
+Tích hợp Shadcn UI + Tailwind + Framer Motion.
+
+Các page UI như mô tả ở trên, render bằng mockData.
+
+Sidebar + Dashboard giống phong cách admin panel hiện đại (theo ảnh bạn gửi).
+
+Không cần logic backend, chỉ tập trung giao diện đẹp và chuẩn UX.
+
+## 📂 Sitemap (Next.js App Router)
+
+/app ├── layout.tsx                # Main layout (Sidebar + Header) ├── page.tsx                  # Dashboard (home)
+
+/app/auth │   ├── login/page.tsx │   ├── register/page.tsx │   └── forgot-password/page.tsx
+
+/app/kpis │   ├── page.tsx              # KPI List │   ├── assign/page.tsx       # Bulk Assign KPIs (select multiple KPIs -> assign to users/departments/teams) │   ├── create/page.tsx       # KPI Create (UI form) │   ├── edit/[id]/page.tsx    # KPI Edit (UI form) │   └── [id] │       ├── page.tsx          # KPI Detail (info + charts) │       └── assign/page.tsx   # Assign THIS KPI (select users, departments, roles; preview + confirm)
+
+/app/users │   ├── page.tsx              # User List │   ├── invite/page.tsx       # Invite User (UI) │   └── [id] │       ├── page.tsx          # User Detail (profile + personal KPIs) │       └── assign-kpis/page.tsx # Assign KPIs to this user (from user detail)
+
+/app/departments │   ├── page.tsx              # Department List │   ├── create/page.tsx       # Department Create │   ├── edit/[id]/page.tsx    # Department Edit │   └── [id] │       ├── page.tsx          # Department Detail (info + members + KPIs) │       └── assign-kpis/page.tsx # Assign KPIs to this department (select KPIs -> assign to dept or manager)
+
+/app/reports │   └── page.tsx              # Reports & Analytics (tabs: Personal / Department / Company)
+
+/app/settings │   └── page.tsx              # Settings UI (company config, KPI defaults, notifications)
