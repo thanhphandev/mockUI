@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Camera, Mail, Building2, Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
+import { TwoFactorSetup } from "@/components/TwoFactorSetup";
 
 export default function Profile() {
   const [profile, setProfile] = useState({
@@ -88,12 +89,15 @@ export default function Profile() {
 
         <div className="lg:col-span-2">
           <Tabs defaultValue="profile">
-            <TabsList className="w-full" data-testid="tabs-profile">
-              <TabsTrigger value="profile" className="flex-1" data-testid="tab-profile">
+            <TabsList className="w-full grid grid-cols-3" data-testid="tabs-profile">
+              <TabsTrigger value="profile" data-testid="tab-profile">
                 Thông tin cá nhân
               </TabsTrigger>
-              <TabsTrigger value="password" className="flex-1" data-testid="tab-password">
+              <TabsTrigger value="password" data-testid="tab-password">
                 Đổi mật khẩu
+              </TabsTrigger>
+              <TabsTrigger value="security" data-testid="tab-security">
+                Bảo mật
               </TabsTrigger>
             </TabsList>
 
@@ -214,6 +218,41 @@ export default function Profile() {
                       </Button>
                     </div>
                   </form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="security" className="mt-6 space-y-4">
+              <TwoFactorSetup />
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Lịch sử hoạt động bảo mật</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-center justify-between p-3 border rounded-lg">
+                      <div>
+                        <div className="font-medium">Đăng nhập từ Chrome</div>
+                        <div className="text-muted-foreground">IP: 192.168.1.100 • Hà Nội, Việt Nam</div>
+                      </div>
+                      <div className="text-muted-foreground">2 giờ trước</div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 border rounded-lg">
+                      <div>
+                        <div className="font-medium">Đổi mật khẩu</div>
+                        <div className="text-muted-foreground">Thành công</div>
+                      </div>
+                      <div className="text-muted-foreground">3 ngày trước</div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 border rounded-lg">
+                      <div>
+                        <div className="font-medium">Đăng nhập từ Firefox</div>
+                        <div className="text-muted-foreground">IP: 192.168.1.101 • Hà Nội, Việt Nam</div>
+                      </div>
+                      <div className="text-muted-foreground">5 ngày trước</div>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>

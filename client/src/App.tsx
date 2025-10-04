@@ -54,43 +54,91 @@ import Announcements from "@/pages/Announcements";
 import ExecutiveDashboard from "@/pages/ExecutiveDashboard";
 import KnowledgeBase from "@/pages/KnowledgeBase";
 import ReleaseNotes from "@/pages/ReleaseNotes";
+import UserPreferences from "@/pages/UserPreferences";
+import Projects from "@/pages/Projects";
+import ProjectDetail from "@/pages/ProjectDetail";
+import Workflows from "@/pages/Workflows";
+import WorkflowDetail from "@/pages/WorkflowDetail";
+import Support from "@/pages/Support";
+import AnnouncementDetail from "@/pages/AnnouncementDetail";
+import GoalDetail from "@/pages/GoalDetail";
+import TwoFactorDemo from "@/pages/TwoFactorDemo";
 
 function Router() {
   return (
     <Switch>
+      {/* Auth Routes */}
       <Route path="/auth/login" component={Login} />
       <Route path="/auth/register" component={Register} />
       <Route path="/auth/forgot-password" component={ForgotPassword} />
+      
+      {/* Onboarding */}
       <Route path="/onboarding" component={Onboarding} />
+      
+      {/* Dashboard */}
       <Route path="/" component={Dashboard} />
       <Route path="/executive" component={ExecutiveDashboard} />
+      
+      {/* KPI Routes - Specific routes BEFORE dynamic :id */}
       <Route path="/kpis/overview" component={KPIList} />
       <Route path="/kpis/templates" component={KPITemplates} />
       <Route path="/kpis/review" component={KPIReview} />
+      <Route path="/kpis/bulk" component={BulkOperations} />
+      <Route path="/kpis/create" component={KPIForm} />
       <Route path="/kpis/history/:id" component={KPIHistory} />
       <Route path="/kpis/analytics/:id" component={KPIAnalytics} />
       <Route path="/kpis/discussions/:id?" component={KPIDiscussions} />
       <Route path="/kpis/assign/:id" component={KPIAssignment} />
       <Route path="/kpis/progress/:id" component={KPIProgress} />
-      <Route path="/kpis/create/:id?" component={KPIForm} />   {/* action như "create", "edit" */}
-      <Route path="/kpis/edit/:id" component={KPIForm} />     {/* action như "create", "edit" */}
-      <Route path="/kpi/bulk" component={BulkOperations} /> {/* action như "create", "edit" */}
-      <Route path="/kpis/:id" component={KPIDetail} />         {/* chi tiết KPI */}
+      <Route path="/kpis/edit/:id" component={KPIForm} />
+      <Route path="/kpis/:id" component={KPIDetail} />
+      
+      {/* User Routes - Specific routes BEFORE dynamic :id */}
       <Route path="/users" component={UserList} />
       <Route path="/users/invite" component={UserInvite} />
       <Route path="/users/:id" component={UserDetail} />
+      
+      {/* Department Routes - Specific routes BEFORE dynamic :id */}
       <Route path="/departments" component={DepartmentList} />
-      <Route path="/departments/:action/:id?" component={DepartmentForm} />
+      <Route path="/departments/create" component={DepartmentForm} />
+      <Route path="/departments/edit/:id" component={DepartmentForm} />
       <Route path="/departments/:id" component={DepartmentDetail} />
+      
+      {/* Team Routes - Specific routes BEFORE dynamic :id */}
       <Route path="/teams" component={Teams} />
       <Route path="/teams/:id" component={TeamDetail} />
+      
+      {/* Goal Routes - Specific routes BEFORE dynamic :id */}
       <Route path="/goals" component={Goals} />
+      <Route path="/goals/:id" component={GoalDetail} />
+      
+      {/* Project Routes - Specific routes BEFORE dynamic :id */}
+      <Route path="/projects" component={Projects} />
+      <Route path="/projects/:id" component={ProjectDetail} />
+      
+      {/* Workflow Routes - Specific routes BEFORE dynamic :id */}
+      <Route path="/workflows" component={Workflows} />
+      <Route path="/workflows/:id" component={WorkflowDetail} />
+      
+      {/* Announcement Routes - Specific routes BEFORE dynamic :id */}
+      <Route path="/announcements" component={Announcements} />
+      <Route path="/announcements/:id" component={AnnouncementDetail} />
+      
+      {/* Reports & Analytics */}
       <Route path="/reports" component={Reports} />
       <Route path="/analytics" component={Analytics} />
+      
+      {/* Calendar & Activity */}
       <Route path="/calendar" component={Calendar} />
       <Route path="/activity" component={Activity} />
-      <Route path="/announcements" component={Announcements} />
+      
+      {/* Support */}
+      <Route path="/support" component={Support} />
+      
+      {/* Integrations */}
       <Route path="/integrations" component={Integrations} />
+      
+      {/* Settings Routes - Group together */}
       <Route path="/settings" component={Settings} />
       <Route path="/settings/roles" component={RolesPermissions} />
       <Route path="/settings/audit-logs" component={AuditLogs} />
@@ -99,14 +147,19 @@ function Router() {
       <Route path="/settings/compliance" component={ComplianceDashboard} />
       <Route path="/settings/api-docs" component={ApiDocumentation} />
       <Route path="/settings/license" component={LicenseManagement} />
-      <Route path="/kpis/bulk" component={BulkOperations} />
+      
+      {/* Utility Routes */}
       <Route path="/search" component={AdvancedSearch} />
       <Route path="/mobile" component={MobileView} />
       <Route path="/notifications" component={Notifications} />
       <Route path="/profile" component={Profile} />
+      <Route path="/preferences" component={UserPreferences} />
       <Route path="/knowledge" component={KnowledgeBase} />
       <Route path="/releases" component={ReleaseNotes} />
       <Route path="/help" component={Help} />
+      <Route path="/demo/2fa" component={TwoFactorDemo} />
+      
+      {/* 404 Not Found - Always last */}
       <Route component={NotFound} />
     </Switch>
   );

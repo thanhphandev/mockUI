@@ -5,7 +5,8 @@ import {
   Activity as ActivityIcon, Users2, Database, ListChecks,
   SearchCode, Smartphone, Compass, Mail, ShieldCheck, Code,
   BarChart, Key, MessageSquare, Megaphone, Crown, BookOpen,
-  Rocket,
+  Rocket, User, Bell, ClipboardList, FolderKanban, Workflow,
+  FileBarChart, Headphones, GitBranch, Package, Briefcase,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -17,74 +18,124 @@ export interface SubMenuItemType {
   title: string;
   url: string;
   icon: IconType;
+  badge?: string;
 }
 
 export interface MenuItemType {
   title: string;
   url: string;
   icon: IconType;
+  badge?: string;
   subItems?: SubMenuItemType[];
 }
 
-// Dữ liệu menu chính
-export const menuItems: MenuItemType[] = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
-  { title: "Dashboard Lãnh đạo", url: "/executive", icon: Crown },
+export interface MenuSectionType {
+  title: string;
+  items: MenuItemType[];
+}
+
+// Dữ liệu menu theo sections
+export const menuSections: MenuSectionType[] = [
   {
-    title: "KPI",
-    url: "/kpis",
-    icon: Flag,
-    subItems: [
-      { title: "KPI Overview", url: "/kpis/overview", icon: BarChart3 },
-      { title: "Tạo KPI", url: "/kpis/create", icon: FileText },
-      { title: "Templates", url: "/kpis/templates", icon: FileText },
-      { title: "Review", url: "/kpis/review", icon: CheckSquare },
-      { title: "Bulk Actions", url: "/kpis/bulk", icon: ListChecks },
-      { title: "Lịch sử", url: "/kpis/history/kpi_001", icon: History },
-      { title: "Analytics", url: "/kpis/analytics/kpi_001", icon: BarChart },
-      { title: "Thảo luận", url: "/kpis/discussions", icon: MessageSquare },
+    title: "Overview",
+    items: [
+      { title: "Dashboard", url: "/", icon: LayoutDashboard },
+      { title: "Executive", url: "/executive", icon: Crown },
+      { title: "Notifications", url: "/notifications", icon: Bell, badge: "3" },
     ],
   },
-  { title: "Người Dùng", url: "/users", icon: Users },
   {
-    title: "Phòng Ban",
-    url: "/departments",
-    icon: Building2,
-    subItems: [
-      { title: "Tạo Phòng Ban", url: "/departments/create", icon: Building },
-      { title: "Danh Sách", url: "/departments", icon: Building2 },
+    title: "KPI Management",
+    items: [
+      {
+        title: "KPIs",
+        url: "/kpis",
+        icon: Flag,
+        subItems: [
+          { title: "Overview", url: "/kpis/overview", icon: BarChart3 },
+          { title: "Create New", url: "/kpis/create", icon: FileText },
+          { title: "Templates", url: "/kpis/templates", icon: ClipboardList },
+          { title: "Review", url: "/kpis/review", icon: CheckSquare },
+          { title: "Bulk Actions", url: "/kpis/bulk", icon: ListChecks },
+          { title: "History", url: "/kpis/history/kpi_001", icon: History },
+          { title: "Analytics", url: "/kpis/analytics/kpi_001", icon: BarChart },
+          { title: "Discussions", url: "/kpis/discussions", icon: MessageSquare },
+        ],
+      },
+      { title: "Goals", url: "/goals", icon: Target },
+      { title: "Projects", url: "/projects", icon: FolderKanban },
+      { title: "Workflows", url: "/workflows", icon: Workflow },
     ],
   },
-  { title: "Teams", url: "/teams", icon: Users2 },
-  { title: "Mục tiêu", url: "/goals", icon: Target },
-  { title: "Thông báo", url: "/announcements", icon: Megaphone },
-  { title: "Báo Cáo", url: "/reports", icon: BarChart3 },
-  { title: "Phân Tích", url: "/analytics", icon: TrendingUp },
-  { title: "Lịch KPI", url: "/calendar", icon: CalendarIcon },
+  {
+    title: "Organization",
+    items: [
+      {
+        title: "People",
+        url: "/users",
+        icon: Users,
+        subItems: [
+          { title: "All Users", url: "/users", icon: Users },
+          { title: "Invite User", url: "/users/invite", icon: User },
+        ],
+      },
+      {
+        title: "Departments",
+        url: "/departments",
+        icon: Building2,
+        subItems: [
+          { title: "All Departments", url: "/departments", icon: Building2 },
+          { title: "Create New", url: "/departments/create", icon: Building },
+        ],
+      },
+      { title: "Teams", url: "/teams", icon: Users2 },
+    ],
+  },
+  {
+    title: "Analytics & Reports",
+    items: [
+      { title: "Analytics", url: "/analytics", icon: TrendingUp },
+      { title: "Reports", url: "/reports", icon: FileBarChart },
+      { title: "Calendar", url: "/calendar", icon: CalendarIcon },
+      { title: "Activity Log", url: "/activity", icon: ActivityIcon },
+    ],
+  },
+  {
+    title: "Communication",
+    items: [
+      { title: "Announcements", url: "/announcements", icon: Megaphone },
+      { title: "Support", url: "/support", icon: Headphones },
+    ],
+  },
 ];
 
-// Dữ liệu menu phụ
-export const secondaryMenuItems: MenuItemType[] = [
-  { 
-    title: "Cài Đặt", 
-    url: "/settings", 
+// Menu settings riêng
+export const settingsMenuItems: MenuItemType[] = [
+  {
+    title: "Settings",
+    url: "/settings",
     icon: Settings,
     subItems: [
-      { title: "Tích hợp", url: "/integrations", icon: Plug },
-      { title: "Vai trò & Quyền", url: "/settings/roles", icon: Shield },
+      { title: "General", url: "/settings", icon: Settings },
+      { title: "Integrations", url: "/integrations", icon: Plug },
+      { title: "Roles & Permissions", url: "/settings/roles", icon: Shield },
       { title: "Audit Logs", url: "/settings/audit-logs", icon: ActivityIcon },
-      { title: "Quản lý dữ liệu", url: "/settings/data", icon: Database },
+      { title: "Data Management", url: "/settings/data", icon: Database },
       { title: "Email Templates", url: "/settings/email-templates", icon: Mail },
-      { title: "Tuân thủ", url: "/settings/compliance", icon: ShieldCheck },
-      { title: "API Docs", url: "/settings/api-docs", icon: Code },
+      { title: "Compliance", url: "/settings/compliance", icon: ShieldCheck },
+      { title: "API Documentation", url: "/settings/api-docs", icon: Code },
       { title: "License", url: "/settings/license", icon: Key },
-      { title: "Mobile", url: "/mobile", icon: Smartphone },
+      { title: "Mobile App", url: "/mobile", icon: Smartphone },
     ],
   },
-  { title: "Tìm kiếm", url: "/search", icon: SearchCode },
-  { title: "Hoạt động", url: "/activity", icon: ActivityIcon },
+];
+
+// Menu utilities
+export const utilityMenuItems: MenuItemType[] = [
+  { title: "Search", url: "/search", icon: SearchCode },
+  { title: "Preferences", url: "/preferences", icon: User },
   { title: "Knowledge Base", url: "/knowledge", icon: BookOpen },
   { title: "Release Notes", url: "/releases", icon: Rocket },
-  { title: "Hướng dẫn", url: "/onboarding", icon: Compass },
-  { title: "Trợ giúp", url: "/help", icon: HelpCircle },
+  { title: "Onboarding", url: "/onboarding", icon: Compass },
+  { title: "Help Center", url: "/help", icon: HelpCircle },
 ];
