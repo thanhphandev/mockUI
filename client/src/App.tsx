@@ -64,6 +64,9 @@ import Support from "@/pages/Support";
 import AnnouncementDetail from "@/pages/AnnouncementDetail";
 import GoalDetail from "@/pages/GoalDetail";
 import TwoFactorDemo from "@/pages/TwoFactorDemo";
+import Billing from "@/pages/Billing";
+import BillingHistory from "@/pages/BillingHistory";
+import BillingUpgrade from "@/pages/BillingUpgrade";
 
 function Router() {
   return (
@@ -147,6 +150,9 @@ function Router() {
       <Route path="/settings/compliance" component={ComplianceDashboard} />
       <Route path="/settings/api-docs" component={ApiDocumentation} />
       <Route path="/settings/license" component={LicenseManagement} />
+      <Route path="/settings/billing" component={Billing} />
+      <Route path="/settings/billing/history" component={BillingHistory} />
+      <Route path="/settings/billing/upgrade" component={BillingUpgrade} />
       
       {/* Utility Routes */}
       <Route path="/search" component={AdvancedSearch} />

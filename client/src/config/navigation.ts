@@ -6,7 +6,7 @@ import {
   SearchCode, Smartphone, Compass, Mail, ShieldCheck, Code,
   BarChart, Key, MessageSquare, Megaphone, Crown, BookOpen,
   Rocket, User, Bell, ClipboardList, FolderKanban, Workflow,
-  FileBarChart, Headphones, GitBranch, Package, Briefcase,
+  FileBarChart, Headphones, GitBranch, Package, Briefcase, CreditCard,
   type LucideIcon,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -117,6 +117,7 @@ export const settingsMenuItems: MenuItemType[] = [
     icon: Settings,
     subItems: [
       { title: "General", url: "/settings", icon: Settings },
+      { title: "Billing", url: "/settings/billing", icon: CreditCard },
       { title: "Integrations", url: "/integrations", icon: Plug },
       { title: "Roles & Permissions", url: "/settings/roles", icon: Shield },
       { title: "Audit Logs", url: "/settings/audit-logs", icon: ActivityIcon },
