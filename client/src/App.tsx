@@ -26,6 +26,7 @@ import Profile from "@/pages/Profile";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import ForgotPassword from "@/pages/ForgotPassword";
+import ChangePassword from "@/pages/ChangePassword";
 import Analytics from "@/pages/Analytics";
 import Calendar from "@/pages/Calendar";
 import Help from "@/pages/Help";
@@ -68,11 +69,10 @@ function Router() {
   return (
     <Switch>
       {/* Auth Routes */}
-      <Route path="/auth/login" component={Login} />
-      <Route path="/auth/register" component={Register} />
-      <Route path="/auth/forgot-password" component={ForgotPassword} />
-      
-      {/* Onboarding */}
+          <Route path="/auth/login" component={Login} />
+          <Route path="/auth/register" component={Register} />
+          <Route path="/auth/forgot-password" component={ForgotPassword} />
+          <Route path="/auth/change-password" component={ChangePassword} />      {/* Onboarding */}
       <Route path="/onboarding" component={Onboarding} />
       
       {/* Dashboard */}
